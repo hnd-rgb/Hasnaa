@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تغذية راجعة للفترة الأولى | كفايات لغوية ١-١</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --pastel-pink: #fbcfe8;
+            --pastel-pink-dark: #db2777;
+            --pastel-purple: #e9d5ff;
+            --pastel-purple-dark: #7e22ce;
+            --pastel-mint: #d1fae5;
+            --pastel-mint-dark: #059669;
+            --pastel-peach: #ffedd5;
+            --pastel-peach-dark: #c2410c;
+            --pastel-blue: #e0f2fe;
+            --text-main: #374151;
+            --text-muted: #6b7280;
+            --shadow: 0 10px 25px -5px rgba(167, 139, 250, 0.15), 0 8px 10px -6px rgba(244, 114, 182, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow);
+            border: 2px solid #ffffff;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* زخارف باستيلية ناعمة */
+        .blob-1, .blob-2 {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(30px);
+            opacity: 0.6;
+        }
+        .blob-1 {
+            width: 150px;
+            height: 150px;
+            background: var(--pastel-pink);
+            top: -40px;
+            right: -40px;
+        }
+        .blob-2 {
+            width: 180px;
+            height: 180px;
+            background: var(--pastel-mint);
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--pastel-purple);
+            color: var(--pastel-purple-dark);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            color: #4b5563;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* شريط التقدم والنقاط */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #faf5ff;
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 1px solid #f3e8ff;
+        }
+
+        .stat-item {
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .progress-wrapper {
+            width: 100%;
+            height: 10px;
+            background: #f3f4f6;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f472b6, #c084fc, #34d399);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 999px;
+        }
+
+        /* بطاقة السؤال */
+        .category-tag {
+            display: inline-block;
+            background: var(--pastel-peach);
+            color: var(--pastel-peach-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 22px;
+            color: #1f2937;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #d8b4fe;
+            background: #faf5ff;
+            transform: translateY(-2px);
+        }
+
+        .option-letter {
+            background: #f3f4f6;
+            color: #6b7280;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: var(--pastel-mint);
+            border-color: #34d399;
+            color: #065f46;
+        }
+        .option-btn.correct .option-letter {
+            background: #10b981;
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: #ffe4e6;
+            border-color: #fb7185;
+            color: #9f1239;
+        }
+        .option-btn.wrong .option-letter {
+            background: #f43f5e;
+            color: white;
+        }
+
+        /* صندوق التغذية الراجعة */
+        .feedback-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 18px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .feedback-box.success {
+            background: #ecfdf5;
+            border: 1.5px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .feedback-box.error {
+            background: #fff1f2;
+            border: 1.5px solid #fecdd3;
+            color: #9f1239;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .next-btn, .start-btn {
+            margin-top: 20px;
+            width: 100%;
+            background: linear-gradient(135deg, #c084fc, #f472b6);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(192, 132, 252, 0.35);
+        }
+
+        .next-btn:hover, .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(192, 132, 252, 0.45);
+        }
+
+        .next-btn {
+            display: none;
+        }
+
+        /* شاشة البداية والنهاية */
+        .screen {
+            text-align: center;
+        }
+
+        .welcome-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 22px 0;
+        }
+
+        .mini-card {
+            padding: 14px 10px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .score-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--pastel-purple-dark);
+        }
+
+        /* تذييل الاعتمادات */
+        .footer-credits {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1.5px dashed #e9d5ff;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #4b5563;
+            font-weight: 700;
+        }
+
+        .credit-pill {
+            background: #faf5ff;
+            padding: 6px 14px;
+            border-radius: 12px;
+            border: 1px solid #f3e8ff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+
+    <div class="content">
+        <!-- شاشة البداية -->
+        <div id="start-screen" class="screen">
+            <div class="header">
+                <span class="badge">✨ كفايات لغوية ١-١ | الصف الأول الثانوي</span>
+                <h1>تغذية راجعة للفترة الأولى</h1>
+                <p class="subtitle">راجعي إجاباتكِ، اكتشفي القاعدة خلف كل سؤال، واجمعي النجوم!</p>
+            </div>
+
+            <div class="welcome-cards">
+                <div class="mini-card" style="background: var(--pastel-pink); color: #9d174d;">
+                    🌸 ٢٠ سؤالاً<br><span style="font-weight:500; font-size:0.8rem;">شامل الاختبار كامل</span>
+                </div>
+                <div class="mini-card" style="background: var(--pastel-blue); color: #075985;">
+                    💡 شرح فوري<br><span style="font-weight:500; font-size:0.8rem;">لكل قاعدة نحوية</span>
+                </div>
+                <div class="mini-card" style="background: var(--pastel-mint); color: #065f46;">
+                    ⭐ محاولات مرنة<br><span style="font-weight:500; font-size:0.8rem;">صححي خطأكِ بنفسك</span>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startGame()">ابدئي رحلة التغذية الراجعة 🚀</button>
+        </div>
+
+        <!-- شاشة اللعب -->
+        <div id="quiz-screen" style="display: none;">
+            <div class="stats-bar">
+                <div class="stat-item" style="color: var(--pastel-purple-dark);">
+                    📝 السؤال <span id="q-counter">1 / 20</span>
+                </div>
+                <div class="stat-item" style="color: var(--pastel-pink-dark);">
+                    ⭐ النجوم: <span id="score-display">0</span>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+                <div class="progress-fill" id="progress-bar"></div>
+            </div>
+
+            <span class="category-tag" id="q-category">النحو</span>
+            <div class="question-text" id="q-text">نص السؤال هنا</div>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <div class="feedback-box" id="feedback-box">
+                <div class="feedback-title" id="feedback-title"></div>
+                <div id="feedback-text"></div>
+            </div>
+
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+        </div>
+
+        <!-- شاشة النهاية -->
+        <div id="end-screen" class="screen" style="display: none;">
+            <span class="badge">🎉 أتممتِ التغذية الراجعة بنجاح!</span>
+            <h1>رائعة يا بطلة!</h1>
+            <p class="subtitle">هذه نتيجتكِ في جولة التغذية الراجعة للفترة الأولى:</p>
+
+            <div class="score-circle">
+                <span class="score-number" id="final-score">20/20</span>
+                <span style="font-size: 0.85rem; font-weight: 700; color: #6b7280;">نجمة مكتسبة</span>
+            </div>
+
+            <p id="final-message" style="font-weight: 600; color: #4b5563; margin-bottom: 15px;"></p>
+
+            <button class="start-btn" onclick="restartGame()">إعادة اللعب لتثبيت المعلومات 🔄</button>
+        </div>
+
+        <div class="footer-credits">
+            <div class="credit-pill">👩‍🏫 معلمة المادة: حسنه العلوي</div>
+            <div class="credit-pill">🏫 مديرة المدرسة: فردوس بلال</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            category: "الجملة الاسمية",
+            q: "١. الجملة الاسمية مبدوءة بـ ........",
+            options: ["اسم", "فعل", "كلمة", "حرف"],
+            correct: 0,
+            explanation: "القاعدة: الجملة الاسمية هي التي تبدأ باسم وتتكون من ركنين أساسيين هما: المبتدأ والخبر."
+        },
+        {
+            category: "أسلوب الشرط",
+            q: "٢. فعل الشرط وجواب الشرط كلاهما:",
+            options: ["مجزومان", "مرفوعان", "منصوبان", "مجروران"],
+            correct: 0,
+            explanation: "القاعدة: أدوات الشرط الجازمة تجزم فعلين مضارعين؛ الأول يُسمى (فعل الشرط) والثاني يُسمى (جواب الشرط)."
+        },
+        {
+            category: "النواسخ",
+            q: "٣. كان وأصبح وأمسى وصار.. من:",
+            options: ["الأفعال الناسخة", "الحروف الناسخة", "حروف العطف", "الاستثناء"],
+            correct: 0,
+            explanation: "القاعدة: (كان وأخواتها) أفعال ناسخة تدخل على الجملة الاسمية فترفع المبتدأ وتنصب الخبر."
+        },
+        {
+            category: "إعراب المضارع",
+            q: "٤. «يكرم العربي ضيفه» الفعل «يكرم» فعل مضارع ....",
+            options: ["منصوب", "مرفوع", "مجزوم", "مجرور"],
+            correct: 1,
+            explanation: "القاعدة: يُرفع الفعل المضارع إذا لم يُسبق بأداة نصب أو أداة جزم، وعلامة رفعه هنا الضمة الظاهرة."
+        },
+        {
+            category: "الأسماء الخمسة",
+            q: "٥. الأسماء الخمسة ترفع بـ .......",
+            options: ["الياء", "الواو", "السكون", "الألف"],
+            correct: 1,
+            explanation: "القاعدة: الأسماء الخمسة (أب، أخ، حم، فو، ذو) تُرفع بالواو، وتُنصب بالألف، وتُجر بالياء."
+        },
+        {
+            category: "الأفعال الخمسة",
+            q: "٦. «يحب الطفلان أن ........... القرآن.»",
+            options: ["يحفظوا", "يحفظا", "يحفظان", "يحفظ"],
+            correct: 1,
+            explanation: "القاعدة: سبق الفعل أداة النصب (أن)، ولأنه من الأفعال الخمسة (اتصل بألف الاثنين) فعلامة نصبه حذف النون: (يحفظا)."
+        },
+        {
+            category: "المبني للمجهول",
+            q: "٧. سمي الفعل المبني للمجهول بهذا الاسم لأن الفاعل .......",
+            options: ["معلوم", "ظاهر", "مجهول", "حقيقي"],
+            correct: 2,
+            explanation: "القاعدة: يُبنى الفعل للمجهول عند حذف الفاعل للعلم به أو للجهل به أو للإيجاز، وينوب عنه المفعول به."
+        },
+        {
+            category: "الجملة الفعلية",
+            q: "٨. الفاعل في جملة «شرح المعلم الدرس بإتقان»:",
+            options: ["شرح", "الدرس", "المعلم", "بإتقان"],
+            correct: 2,
+            explanation: "القاعدة: الفاعل هو من قام بالفعل، ونسأل عنه بـ (مَن؟): من شرح الدرس؟ الإجابة: المعلم."
+        },
+        {
+            category: "أعراف الكتابة",
+            q: "٩. من فوائد الرسوم ....",
+            options: ["ضياع المعلومات", "كثرة المعلومات", "تلخيص المعلومات", "انتهاء المعلومات"],
+            correct: 2,
+            explanation: "القاعدة: الجداول والرسوم التوضيحية من أعراف الكتابة التي تساعد القارئ على تلخيص المعلومات واستيعابها بسرعة."
+        },
+        {
+            category: "أنواع الجمل",
+            q: "١٠. «الحياء شعبة من الإيمان» مثال على الجملة ......",
+            options: ["الفعلية", "الحالية", "صلة الموصول", "الاسمية"],
+            correct: 3,
+            explanation: "القاعدة: بدأت الجملة بكلمة (الحياء) وهي اسم، إذن هي جملة اسمية (الحياء: مبتدأ، شعبة: خبر)."
+        },
+        {
+            category: "المعارف",
+            q: "١١. «هذا وهذه وهذان وهاتان......»",
+            options: ["أسماء موصولة", "ضمائر", "معرف بأل", "أسماء الإشارة"],
+            correct: 3,
+            explanation: "القاعدة: هذه الكلمات تُستخدم للإشارة إلى شخص أو شيء معين وتُسمى (أسماء الإشارة) وهي من المعارف."
+        },
+        {
+            category: "جزم المضارع",
+            q: "١٢. «لا تهمل حق جارك.» تهمل فعل مضارع مجزوم بـ ...",
+            options: ["حذف النون", "حذف حرف العلة", "الكسرة", "السكون"],
+            correct: 3,
+            explanation: "القاعدة: (لا) هنا ناهية جازمة، والفعل (تهمل) صحيح الآخر، لذا يُجزم وعلامة جزمه السكون."
+        },
+        {
+            category: "أنواع الفعل",
+            q: "١٣. الفعل (يرمي - يسعى - يدعو) نوعه ..",
+            options: ["معتل الآخر", "ماضي", "صحيح الآخر", "أمر"],
+            correct: 0,
+            explanation: "القاعدة: انتهت هذه الأفعال بأحد حروف العلة (الياء، الألف المقصورة، الواو)، لذا تُسمى أفعالاً معتلة الآخر."
+        },
+        {
+            category: "المبني للمعلوم",
+            q: "١٤. «نال محمد جائزة ثمينة.» الجملة مبنية ..",
+            options: ["للمجهول", "للمعلوم", "حالية", "صلة الموصول"],
+            correct: 1,
+            explanation: "القاعدة: الفاعل (محمد) مذكور ومعروف في الجملة، ولذلك تُسمى الجملة مبنية للمعلوم."
+        },
+        {
+            category: "علامات الترقيم",
+            q: "١٥. علامة الاستفهام (؟) تقع في ..",
+            options: ["أول الكلام", "وسط الكلام", "آخر الكلام", "لا تكتب"],
+            correct: 2,
+            explanation: "القاعدة: توضع علامة الاستفهام في نهاية (آخر) الجملة الاستفهامية للدلالة على السؤال."
+        },
+        {
+            category: "أعراف الكتابة",
+            q: "١٦. يساعد القارئ على التركيز ويلفت نظره إلى الكلمات والجمل ذات الأهمية ............",
+            options: ["الكتابة في فقرات", "التعداد", "العناوين", "الإبراز"],
+            correct: 3,
+            explanation: "القاعدة: الإبراز هو تمييز الكلمات أو الجمل المهمة بلون مختلف أو خط عريض أو تظليل للفت انتباه القارئ."
+        },
+        {
+            category: "علامات الترقيم",
+            q: "١٧. علامة توضع .......... نهاية الجملة التي تم معناها.",
+            options: ["الفاصلة ،", "التأثر أو التعجب !", "الاستفهام ؟", "النقطة ."],
+            correct: 3,
+            explanation: "القاعدة: النقطة (.) تدل على انتهاء الجملة واكتمال معناها التام."
+        },
+        {
+            category: "أعراف الكتابة",
+            q: "١٨. عادات يحرص الكتاب والمؤلفون على الالتزام بها .. تعريف ...........",
+            options: ["المعلومات", "العناوين الجانبية", "أعراف الكتابة", "علامات الترقيم"],
+            correct: 2,
+            explanation: "القاعدة: أعراف الكتابة هي عادات تنظيمية يلتزم بها المؤلفون لتسهيل القراءة والفهم."
+        },
+        {
+            category: "تطبيق مقالي (١)",
+            q: "١٩. أيّ التحويلات التالية صحيحة لجعل جملة «النجاح ثمرة الاجتهاد» أسلوب شرط؟",
+            options: [
+                "إن تجتهدْ تنلْ النجاحَ",
+                "إن تجتهدُ تنالُ النجاحَ",
+                "الاجتهاد يؤدي للنجاح",
+                "هل تجتهد لتنجح؟"
+            ],
+            correct: 0,
+            explanation: "أحسنتِ! أسلوب الشرط يتكون من: أداة شرط (إن) + فعل شرط مجزوم بالسكون (تجتهدْ) + جواب شرط مجزوم بالسكون (تنلْ)."
+        },
+        {
+            category: "تطبيق مقالي (٢)",
+            q: "٢٠. ما التصويب الصحيح للخطأ النحوي في جملة: «بات العابدون ساجدون»؟",
+            options: [
+                "بات العابدين ساجدون",
+                "بات العابدون ساجدين",
+                "بات العابدين ساجدين",
+                "بات العابدان ساجدون"
+            ],
+            correct: 1,
+            explanation: "القاعدة: (بات) من أخوات كان؛ ترفع الاسم (العابدون: مرفوع بالواو) وتنصب الخبر (ساجدين: خبر بات منصوب بالياء لأنه جمع مذكر سالم)."
+        }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let firstTry = true;
+    const letters = ["أ", "ب", "ج", "د"];
+
+    function startGame() {
+        document.getElementById("start-screen").style.display = "none";
+        document.getElementById("quiz-screen").style.display = "block";
+        currentIdx = 0;
+        score = 0;
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        firstTry = true;
+        const qData = questions[currentIdx];
+
+        document.getElementById("q-counter").textContent = `${currentIdx + 1} / ${questions.length}`;
+        document.getElementById("score-display").textContent = score;
+        document.getElementById("progress-bar").style.width = `${((currentIdx) / questions.length) * 100}%`;
+        document.getElementById("q-category").textContent = qData.category;
+        document.getElementById("q-text").textContent = qData.q;
+
+        const feedbackBox = document.getElementById("feedback-box");
+        feedbackBox.style.display = "none";
+        feedbackBox.className = "feedback-box";
+        document.getElementById("next-btn").style.display = "none";
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        qData.options.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerHTML = `<span class="option-letter">${letters[index]}</span> <span>${opt}</span>`;
+            btn.onclick = () => checkAnswer(index, btn);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        const qData = questions[currentIdx];
+        const feedbackBox = document.getElementById("feedback-box");
+        const feedbackTitle = document.getElementById("feedback-title");
+        const feedbackText = document.getElementById("feedback-text");
+        const allBtns = document.querySelectorAll(".option-btn");
+
+        if (selectedIndex === qData.correct) {
+            btnElement.classList.add("correct");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (firstTry) {
+                score++;
+                document.getElementById("score-display").textContent = score;
+            }
+
+            feedbackBox.className = "feedback-box success";
+            feedbackTitle.innerHTML = "🌟 إجابة صحيحة! أحسنتِ";
+            feedbackText.textContent = qData.explanation;
+            feedbackBox.style.display = "block";
+
+            const nextBtn = document.getElementById("next-btn");
+            nextBtn.textContent = currentIdx === questions.length - 1 ? "عرض النتيجة النهائية 🎉" : "السؤال التالي ⬅️";
+            nextBtn.style.display = "block";
+        } else {
+            firstTry = false;
+            btnElement.classList.add("wrong");
+            btnElement.disabled = true;
+
+            feedbackBox.className = "feedback-box error";
+            feedbackTitle.innerHTML = "💭 حاولي مرة أخرى!";
+            feedbackText.textContent = "ليست هذه الإجابة الصحيحة، تذكري القاعدة وجربي خياراً آخر.";
+            feedbackBox.style.display = "block";
+        }
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if (currentIdx < questions.length) {
+            loadQuestion();
+        } else {
+            showEndScreen();
+        }
+    }
+
+    function showEndScreen() {
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("end-screen").style.display = "block";
+        document.getElementById("final-score").textContent = `${score} / ${questions.length}`;
+
+        const msg = document.getElementById("final-message");
+        if (score >= 18) {
+            msg.textContent = "مذهلة! إتقان رائع للقواعد وأعراف الكتابة 🌸✨";
+        } else if (score >= 14) {
+            msg.textContent = "أداء جميل جداً! راجعتِ أخطاءكِ وثبّتِ المعلومات 🌷";
+        } else {
+            msg.textContent = "بداية موفقة! أعيدي الجولة لتثبيت القواعد أكثر 💪💜";
+        }
+    }
+
+    function restartGame() {
+        document.getElementById("end-screen").style.display = "none";
+        startGame();
+    }
+</script>
+
+</body>
+</html>
